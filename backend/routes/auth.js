@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const { Users, Otps } = require('../db/db');
 const { sendOTP } = require('../utils/mailer');
 const { protect } = require('../middleware/auth');
+const config = require('../config/config');
 
 const router = express.Router();
 
@@ -12,7 +13,7 @@ const generateOTP = () => Math.floor(100000 + Math.random() * 900000).toString()
 
 // Generate JWT token
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'supersecretjwtkeyforlocaldevelopmenttradetaskpro123!', {
+  return jwt.sign({ id }, config.JWT_SECRET, {
     expiresIn: '24h'
   });
 };

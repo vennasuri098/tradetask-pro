@@ -1,23 +1,22 @@
+# Node modules
 node_modules/
+**/node_modules/
+
+# Environment variable files (Strictly ignored for GitHub security)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+*.env
+backend/.env
+frontend/.env
 
 # Build output
 dist/
 build/
 
-# Database files
+# Local database files & logs
 *.db
 *.db-journal
 backend/data/
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 dev-otp.log
 *.log
 
@@ -25,7 +24,8 @@ dev-otp.log
 backend/uploads/*
 !backend/uploads/.gitkeep
 
-# IDE files
+# IDE and System files
 .vscode/
 .idea/
 .DS_Store
+*.swp

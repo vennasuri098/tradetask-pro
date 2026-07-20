@@ -1,6 +1,7 @@
 const nodemailer = require('nodemailer');
 const fs = require('fs');
 const path = require('path');
+const config = require('../config/config');
 
 const LOG_FILE = path.join(__dirname, '..', '..', 'dev-otp.log');
 
@@ -23,7 +24,7 @@ const sendOTP = async (email, otp, purpose = 'register') => {
   `;
 
   // Check if SMTP is configured
-  const hasSMTP = process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS;
+  const hasSMTP = config.SMTP.HOST && config.SMTP.USER && config.SMTP.PASS;
 
   if (!hasSMTP) {
     const logMsg = `[${new Date().toISOString()}] OTP for ${email}: ${otp} (${purpose})\n`;
@@ -43,17 +44,17 @@ const sendOTP = async (email, otp, purpose = 'register') => {
 
   try {
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || '587'),
-      secure: parseInt(process.env.SMTP_PORT) === 465,
+      host: config.SMTP.HOST,
+      port: parseInt(config.SMTP.PORT || 587),
+      secure: parseInt(config.SMTP.PORT) === 465,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS
+        user: config.SMTP.USER,
+        pass: config.SMTP.PASS
       }
     });
 
     await transporter.sendMail({
-      from: process.env.SMTP_FROM || 'noreply@tradetaskpro.com',
+      from: config.SMTP.FROM || 'noreply@tradetaskpro.com',
       to: email,
       subject,
       html

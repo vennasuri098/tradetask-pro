@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { Users } = require('../db/db');
+const config = require('../config/config');
 
 const protect = async (req, res, next) => {
   let token;
@@ -13,7 +14,7 @@ const protect = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'supersecretjwtkeyforlocaldevelopmenttradetaskpro123!');
+    const decoded = jwt.verify(token, config.JWT_SECRET);
     
     const user = await Users.findById(decoded.id);
     if (!user) {

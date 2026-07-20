@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
+const config = require('../config/config');
 
 let isMongo = false;
 const JSON_DB_DIR = path.join(__dirname, '..', 'data');
@@ -141,7 +142,7 @@ const matchesFilter = (item, filter) => {
 
 // DB Connection Initialization
 const connectDB = async () => {
-  const uri = process.env.MONGODB_URI;
+  const uri = config.MONGODB_URI;
   if (!uri) {
     console.log('No MONGODB_URI found in env. Falling back to JSON database.');
     loadJsonDb();
